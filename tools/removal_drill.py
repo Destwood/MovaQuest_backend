@@ -174,6 +174,12 @@ FEATURES: dict[str, Feature] = {
             "backend/tests/unit/modules/profile",
         ),
     ),
+    "dictionary": Feature(
+        paths=(
+            "backend/src/modules/dictionary",
+            "backend/tests/unit/modules/dictionary",
+        ),
+    ),
 }
 
 REQUIRES = {
@@ -187,6 +193,7 @@ REQUIRES = {
     "social": ("accounts", "ratelimit"),
     "progress": ("accounts", "ratelimit"),
     "profile": ("accounts", "ratelimit"),
+    "dictionary": ("accounts", "ratelimit", "progress"),
 }
 
 PRESETS: dict[str, tuple[str, ...]] = {
@@ -353,6 +360,9 @@ def _wiring_app(chosen: set[str]) -> str:
     if "progress" in chosen:
         imports.append("from ..modules.progress.routes import router as progress_router")
         collection_mounts.append('RouterMount(progress_router, "", throttled=True)')
+    if "dictionary" in chosen:
+        imports.append("from ..modules.dictionary.routes import router as dictionary_router")
+        collection_mounts.append('RouterMount(dictionary_router, "", throttled=True)')
     if "profile" in chosen:
         imports.append("from ..modules.profile.routes import router as profile_router")
         collection_mounts.append('RouterMount(profile_router, "", throttled=True)')
