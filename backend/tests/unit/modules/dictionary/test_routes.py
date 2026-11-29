@@ -26,7 +26,7 @@ def dictionary_db():
 
 
 def _payload(*pairs: tuple[str, str]) -> LearnedWordsPayload:
-    return LearnedWordsPayload(items=[LearnedWordItem(lessonId=lesson, gapId=gap) for lesson, gap in pairs])
+    return LearnedWordsPayload(items=[LearnedWordItem(lesson_id=lesson, gap_id=gap) for lesson, gap in pairs])
 
 
 async def test_empty_dictionary_has_no_update_date(dictionary_db: DatabaseSession):
