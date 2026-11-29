@@ -163,7 +163,7 @@ async def permanently_delete_my_account(current_user: CurrentUserDep, db: AsyncS
         await manager.revoke_all(current_user["id"])
     # These legacy foreign keys do not declare ON DELETE CASCADE in the baseline migration.
     try:
-        from ..api_keys.models import APIKey, KeyUsage
+        from ..api_keys.models import APIKey, KeyUsage  # noqa: PLC0415
     except ModuleNotFoundError:
         pass
     else:
