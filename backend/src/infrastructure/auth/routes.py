@@ -338,8 +338,7 @@ async def logout(
     if principal.transport == "bearer":
         if payload is not None and payload.refresh_token:
             await db.execute(
-                delete(MobileRefreshToken)
-                .where(
+                delete(MobileRefreshToken).where(
                     MobileRefreshToken.user_id == principal.user_id,
                     MobileRefreshToken.token_hash == _credential_hash(payload.refresh_token),
                 )
@@ -381,8 +380,7 @@ async def refresh_mobile_tokens(payload: MobileRefreshRequest, db: AsyncSessionD
         raise UnauthorizedException("Invalid or expired refresh token")
 
     consumed = await db.execute(
-        delete(MobileRefreshToken)
-        .where(
+        delete(MobileRefreshToken).where(
             MobileRefreshToken.id == token_row.id,
             MobileRefreshToken.expires_at > now,
         )

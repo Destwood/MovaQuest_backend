@@ -241,7 +241,9 @@ def _safe_value(field: str, value: Any) -> Any:
         return "[REDACTED]"
     if isinstance(value, bytes):
         return f"[BINARY:{len(value)} bytes]"
-    if isinstance(value, (date, time, timedelta)):
+    if isinstance(value, timedelta):
+        return str(value)
+    if isinstance(value, (date, time)):
         return value.isoformat()
     if hasattr(value, "isoformat"):
         return value.isoformat()
