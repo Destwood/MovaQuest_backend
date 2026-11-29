@@ -39,6 +39,7 @@ FEATURES: dict[str, Feature] = {
         paths=(
             "backend/src/infrastructure/auth",
             "backend/src/modules/user",
+            "backend/src/infrastructure/content/routes.py",
             "backend/scripts/create_first_superuser.py",
             "backend/scripts/canonicalize_emails.py",
             "backend/scripts/unlock_account.py",
